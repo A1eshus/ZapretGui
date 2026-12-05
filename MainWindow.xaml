@@ -1,0 +1,159 @@
+<Window x:Class="ZapretGui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Zapret GUI"
+        Width="580" Height="660" MinWidth="500" MinHeight="580"
+        Background="{StaticResource BgBrush}"
+        Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+        WindowStartupLocation="CenterScreen"
+        SourceInitialized="Window_SourceInitialized"
+        Closing="Window_Closing">
+
+    <Grid Margin="16">
+        <TabControl x:Name="Tabs">
+
+            <!-- ===================== ГЛАВНАЯ ===================== -->
+            <TabItem Header="Главная">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="0,0,4,0">
+
+                        <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}"
+                                BorderThickness="1" CornerRadius="12" Padding="20">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse x:Name="StatusDot" Width="12" Height="12" VerticalAlignment="Center"
+                                             Fill="{StaticResource GrayBrush}"/>
+                                    <TextBlock x:Name="StatusText" Text="Остановлен" FontSize="20" FontWeight="SemiBold"
+                                               Margin="10,0,0,0"/>
+                                </StackPanel>
+                                <TextBlock x:Name="StatusDetail" Margin="22,4,0,0" TextWrapping="Wrap"
+                                           Foreground="{StaticResource MutedBrush}"
+                                           Text="Выберите пресет и нажмите «Запустить»"/>
+                                <Button x:Name="ToggleButton" Style="{StaticResource StartButton}"
+                                        Height="64" Margin="0,18,0,0" Content="Запустить"
+                                        Click="ToggleButton_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Style="{StaticResource SectionLabel}" Margin="2,18,0,6" Text="Папка zapret"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="RootPathBox" IsReadOnly="True" Height="36" Padding="10,0"
+             VerticalContentAlignment="Center" TextWrapping="NoWrap"/>
+                            <Button Grid.Column="1" Content="Обзор…" Height="36" Margin="8,0,0,0"
+            Click="BrowseRoot_Click"/>
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource SectionLabel}" Text="Пресет (.bat из корневой папки)"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <ComboBox x:Name="PresetCombo" SelectionChanged="PresetCombo_SelectionChanged"/>
+                            <Button Grid.Column="1" Content="⟳" Width="40" Height="36" Margin="8,0,0,0" Padding="0"
+                                    ToolTip="Пересканировать папку" Click="RefreshPresets_Click"/>
+                        </Grid>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Style="{StaticResource SectionLabel}" Text="YouTube WS"/>
+                                <ComboBox x:Name="YoutubeCombo" SelectionChanged="YoutubeCombo_SelectionChanged">
+                                    <ComboBoxItem Content="Выключен" Tag="disabled"/>
+                                    <ComboBoxItem Content="ws-fake" Tag="ws-fake"/>
+                                    <ComboBoxItem Content="ws-disorder" Tag="ws-disorder"/>
+                                    <ComboBoxItem Content="ws-disorder2" Tag="ws-disorder2"/>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Style="{StaticResource SectionLabel}" Text="Игровой фильтр"/>
+                                <ComboBox x:Name="GameCombo" SelectionChanged="GameCombo_SelectionChanged">
+                                    <ComboBoxItem Content="Выключен" Tag="disabled"/>
+                                    <ComboBoxItem Content="TCP и UDP" Tag="all"/>
+                                    <ComboBoxItem Content="Только TCP" Tag="tcp"/>
+                                    <ComboBoxItem Content="Только UDP" Tag="udp"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Margin="0,22,0,0">
+                            <CheckBox x:Name="AutoStartCheck" Content="Автозапуск обхода при открытии программы"
+                                      Checked="Option_Changed" Unchecked="Option_Changed"/>
+                            <CheckBox x:Name="MinimizedCheck" Content="Запускать свёрнутым в трей"
+                                      Margin="0,10,0,0"
+                                      Checked="Option_Changed" Unchecked="Option_Changed"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ===================== СПИСКИ ===================== -->
+            <TabItem Header="Списки">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ComboBox x:Name="ListCombo" SelectionChanged="ListCombo_SelectionChanged"/>
+                        <Button Grid.Column="1" Content="⟳" Width="40" Height="36" Margin="8,0,0,0" Padding="0"
+                                ToolTip="Обновить список файлов" Click="RefreshLists_Click"/>
+                    </Grid>
+
+                    <TextBox x:Name="ListEditor" Grid.Row="1" Margin="0,12,0,12"
+                             AcceptsReturn="True" TextWrapping="Wrap" FontFamily="Consolas"
+                             VerticalContentAlignment="Top"
+                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                             TextChanged="ListEditor_TextChanged"/>
+
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="ListHint" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="12"
+                                   Foreground="{StaticResource MutedBrush}"
+                                   Text="Один домен на строку, строки с # — комментарии."/>
+                        <Button Grid.Column="1" Content="Отменить" Margin="12,0,8,0" Click="ReloadList_Click"/>
+                        <Button Grid.Column="2" Content="Сохранить" Style="{StaticResource AccentButton}"
+                                Click="SaveList_Click"/>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- ===================== ЛОГ ===================== -->
+            <TabItem Header="Лог">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBox x:Name="LogBox" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="12"
+                             VerticalContentAlignment="Top"
+                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"/>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                        <Button Content="Копировать" Margin="0,0,8,0" Click="CopyLog_Click"/>
+                        <Button Content="Очистить" Click="ClearLog_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
